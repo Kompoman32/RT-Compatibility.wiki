@@ -1,29 +1,8 @@
+
+# Функции
 ## Примечание 
 Unsheduled* и Sheduled* - означает, что функция сама вызовет в нужном Environment.
 т.е. если стоит Sheduled*, а функцию вызвали через call, то функция сама вызовет себя через spawn, а если вызвали через spawn, то никаких дополнительных spawn не вызовется и возвращённый Script Handle будет указывать на этот вызов.
-
-
-## rt_group_ammo
-### RT_Ammo_fnc_grenadePickUp
-**private функция**
-
-**Описание**: Используется для бросания кастомной гранаты в виде картошки, чтобы её можно было снова поднять и пополнился боезапас картошек. (запускает также ace_advanced_throwing_fnc_pickUp)
-
- **Локальность**: local args, global effect
-
- **Environment**: Unsheduled
-
-**Параметры**: 
- 1. _helper - pickUpHelper из ace
- 2. _player -  игрок, который бросает гранату
- 
- 
-**Примеры**: 
-
-```sqf
-[_helper, player] call RT_Ammo_fnc_grenadePickup
-```
-
 
 ## rt_group_dance
 ###  RT_Dance_fnc_dance
@@ -270,3 +249,224 @@ _arguments = [
 
 [_target, _dialogOptions] spawn RT_DialogSystem_fnc_OpenDialog;
 ```
+## rt_group_items
+###  RT_Items_fnc_createItemStah
+**Описание**: Создаёт в точке и в выбранном направлении (или если передать объект, то в его позиции и направлении) groundweaponholder с описанными предметами.
+
+**Локальность**: global args, global effect
+
+**Environment**: Sheduled* (на сервере)
+
+**Параметры**: 
+ 1. _posOrObj - Позиция и направление ( [x, y, z, _direction] ) или Объект, позицию и направление которого надо использовать
+ 2. _items - Список предметов типа ItemDesc  (см. Типы данных).
+
+**Типы данных**: 
+
+```sqf
+ItemDesc - массив [_name, _count, _isBackpack]:
+	1. _name - тип предмета (Class) (напр. "30Rnd_65x39_caseless_mag")
+	2. _count - количество предметов этого типа
+	3. _isBackpack - используется если надо добавить Рюкзаки (default: false)
+```
+
+**Примеры**: 
+
+```sqf
+  [_posOrObj,
+      [
+          ["30Rnd_65x39_caseless_mag", 5],
+          ["Item_U_Rangemaster", 1],
+          ["B_Carryall_ocamo", 2, true]
+      ]
+  ] call RT_Items_fnc_createItemStash;
+```
+
+###  RT_Items_fnc_createResupply
+**Описание**: Создаёт в ящике указанное количество боеприпасов для всех орудий (если есть) **каждого** игрока.
+
+**Локальность**: global args, global effect
+
+**Environment**: Sheduled* (на сервере)
+
+**Параметры**: 
+ 1. _ammoBox - Ящик, куда добавлять патроны.
+ 2. _numPrim - Количество боеприпасов Основного оружия. (default: 10)
+ 3. _numHand - Количество боеприпасов оружия в пистолетном слоте. (default: 2)
+ 4. _numSec - Количество боеприпасов оружия в Launcher слоте. (default: 2)
+ 5. _numUndBar - Количество боеприпасов подствольника Основного оружия. (default: 2)
+
+**Примеры**: 
+
+```sqf
+Если на сервере 3 игрока:
+	[_ammoBox, 5, 3, 1, 1] call RT_Items_fnc_createResupply; 
+	/*
+		5 для Основого оружия 1го игрока + 5 для Основого оружия 2го игрока + 5 для Основого оружия 3го игрока.
+		3 для Пистолета 1го игрока + 3 для Пистолета 2го игрока + 3 для Пистолета 3го игрока.
+		1 для Лаунчера 1го игрока + 1 для Лаунчера 2го игрока + 1 для Лаунчера 3го игрока.
+		1 для Подствольника 1го игрока (если есть) + 1 для Подствольника 2го игрока (если есть) + 1 для Подствольника 2го игрока (если есть).
+	*/
+
+  [_ammoBox, 2, 0, 0, 0] call RT_Items_fnc_createResupply; // Только 3 магазина для Основного оружия (для каждого игрока)
+```
+
+## rt_group_music
+###  RT_Music_fnc_setupMusic
+**Описание**:  Включает плейлист с музыкой с определённым типо музыки (активная, спокойная).
+
+**Локальность**: global effect
+
+**Environment**: Unsheduled
+
+**Параметры**: 
+ 1. _musicKind - тип музыки ("pause", "calm", "action"). (default: "pause")
+ 2. _fadeTime - сколько секунд дать для затухания музыки. (default: 5)
+
+**Примеры**: 
+```sqf
+["action", 6] call RT_Music_fnc_setupMusic; // Музыка переключиться через 6 секунд затухания + 6 секунд нарастания.
+
+[] call RT_Music_fnc_setupMusic; // Музыка остановится.
+```
+
+## rt_group_spectator
+###  RT_Spectator_fnc_initServer
+**Описание**:  Настраивает хэндлеры для режима Наблюдателя на Сервере.
+
+**Локальность**: global effect
+
+**Environment**: Sheduled* (на сервере)
+
+**Параметры**: 
+<Отсутствуют>
+
+**Примеры**: 
+```sqf
+[] call RT_Spectator_fnc_initServer;
+```
+
+## rt_group_support
+###  RT_Support_fnc_expressArtillery
+**Описание**:  Через некоторое время создаёт удар артиллерии на месте предмета. **После этого удаляет этот предмет**. (используется для броска красного дыма)
+
+**Локальность**: local arguments, global effect
+
+**Environment**: Sheduled*
+
+**Параметры**: 
+1. _projectile -  предмет для отслеживания позиции.
+2. _params - параметры задержки удара артилерии и параметры самого удара. (ArtParams, см. Типы данных)
+
+**Типы данных**: 
+```sqf
+ArtParams:
+	1. _sleepTime - Время задержки удара. (default: 10)
+	(...params from BIS_fnc_fireSupportVirtual)
+	2. _ammo = ammo. (default: "Sh_82mm_AMOS")
+	3. _radius = radius. (default: 50)
+	4. _rounds = rounds. (default: 12)
+	5. _roundsDelay = delay. (default: 0.25)
+	6. _conditionEnd = conditionEnd. (default: {false})
+	7. _safezoneRadius = safezone. (default: 0)
+	8. _altitude = alt. (default: 100)
+	9. _roundSpeed = speed. (default: 150)
+	10. _sounds = sounds. (default: [""])
+```
+
+**Примеры**: 
+```sqf
+[_projectile] call RT_Units_fnc_expressArtillery;
+
+[_projectile, [5, "Sh_82mm_AMOS", 300, 20, 0.5, {false}, 100, 100, 200, [""]] ] call RT_Units_fnc_expressArtillery;
+```
+
+###  RT_Support_fnc_fireSupportVirtualSquare
+**Описание**:  Как стрельба BIS_fnc_fireSupportVirtual, но позволяет задать прямоугольные зоны обстрела и safe-зоны.
+
+**Локальность**: global arguments, global effect
+
+**Environment**: Sheduled
+
+**Параметры**: 
+1. _virtualSupportParams -  настройки из BIS_fnc_fireSupportVirtual (см его параметры).
+2. _bombArea - Зона обстрела BombAreaParams. (см. Типы данных)
+3. _safeArea - Зона куда не будет вестись обстрел BombAreaParams. (см. Типы данных)
+
+**Типы данных**: 
+```sqf
+BombAreaParams:
+	Задаётся 4мя или 5ю параметрами схожими с тем, что возвращает функция BIS_fnc_getArea. [_center, _a, _b, _angle, _isRectangle]:
+	1. _center - центр квадрата обстрела
+	2. _a - радиус от центра по горизонтальной оси (см setTriggerArea).
+	3. _b - радиус от центра по перпендикулярной оси (см setTriggerArea).
+	4. _angle - угол поворота зоны вокруг Z оси, относительно положительного направления оси Y.
+	5. _isRectangle -  является ли зона прямоугольником. (default: true)
+```
+
+**Примеры**: 
+```sqf
+[[BIS_Player,nil,100,24,10], (_trigger call BIS_fnc_getArea) select [0, 5]] spawn RT_Support_fnc_fireSupportVirtualSquare;
+
+[[BIS_Player,"Sh_82mm_AMOS",100,24,10], [[0,0,0], 10,10, 0], [0,0,0], 0,0, 0]] spawn RT_Support_fnc_fireSupportVirtualSquare;
+
+[[[3600,3600,0],"Sh_82mm_AMOS",100,24,10], [[0,0,0], 10,10, 0, false], [0,0,0], 0,0, 0]] spawn RT_Support_fnc_fireSupportVirtualSquare;
+```
+
+
+## rt_group_units
+###  RT_Units_fnc_enemyWaves
+**Описание**:  Отправляет группы врагов с постоянной охотой на случайного игрока.
+(для остановки использовать Script Handle который лежит в missionNamespace в переменной RT_UNITS_VAR_ENEMY_WAVES_HANDLER).
+```sqf
+(исполнить на сервере для остановки)
+
+terminate (missionNamespace getVariable [RT_UNITS_VAR_ENEMY_WAVES_HANDLER])
+```
+
+**Локальность**: global arguments, global effect
+
+**Environment**: Sheduled* (на сервере)
+
+**Параметры**: 
+1. _availableTargets -  Доступные цели для охоты. (default: [] call RT_Utils_fnc_getAllPlayersWithoutCurators)
+2. _endless - бесконечно спавнить новую волну, если предыдущий отряд погиб (или остался 1 в группе). (default: false)
+3. _safeRadius - радиус в котором нельзя генерировать волну. (default: 200)
+4. _maxHuntingDistance - максимальная дистанция до цели, выше которой отряд удаляется, чтобы отряд далеко не шёл. (default: 550)
+5. _groupOptions - опции настройки спавная группы.  (см. аргументы BIS_fnc_spawnGroup)  (default: [])
+6. _processGroupCode - код, который выполняется после спавна группы, для её дополнительной настройки
+```sqf
+default:
+{
+	private _group = _this;
+
+	{
+		_x setSkill [ "general", 1 ];
+		_x setSkill [ "courage", 1 ];
+		_x setSkill [ "aimingAccuracy", 0.15 ];
+		_x setSkill [ "aimingShake", 1 ];
+		_x setSkill [ "aimingSpeed", 1 ];
+		_x setSkill [ "commanding", 1 ];
+		_x setSkill [ "spotDistance", 1 ];
+		_x setSkill [ "spotTime", 1 ];
+		_x setSkill [ "reloadSpeed", 1 ];
+		_x setUnitPos "UP";
+		_x disableAI "AUTOCOMBAT";
+		_x allowFleeing 0;
+
+	} forEach ( units _group );
+
+	_group setSpeedMode "NORMAL";
+	_group setFormation "FILE";
+}
+```
+
+**Примеры**: 
+```sqf
+[] call RT_Units_fnc_enemyWaves;
+
+[nil, false, 500, 1000, [], { _this setSpeedMode "NORMAL" }] call RT_Units_fnc_enemyWaves;
+
+[[unit1, unit2], nil, 700, nil, nil, { _this setSpeedMode "NORMAL" }] call RT_Units_fnc_enemyWaves;
+```
+
