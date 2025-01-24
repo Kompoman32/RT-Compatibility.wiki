@@ -470,3 +470,155 @@ default:
 [[unit1, unit2], nil, 700, nil, nil, { _this setSpeedMode "NORMAL" }] call RT_Units_fnc_enemyWaves;
 ```
 
+## rt_group_utils
+### ==== Checking ====
+###  RT_Utils_fnc_hasDLC
+**Описание**:  Проверяет есть ли у Игрока **какой-нибудь** DLC из списка. (выполнгяется локально на машине пользователя)
+
+**Локальность**: local arguments
+
+**Environment**: Unsheduled
+
+**Параметры**: 
+Список DLC для проверки, есть ли **какой-нибудь** из них у игрока.
+```sqf
+Доступные значения:
+"Zeus" - Arma 3 Zeus
+"Karts" - Arma 3 Karts
+"Helicopters" - Arma 3 Helicopters
+"Marksmen" - Arma 3 Marksmen
+"Apex" - Arma 3 Apex
+"Jets" - Arma 3 Jets
+"Malden" - Arma 3 Malden
+"LawsOfWar" - Arma 3 Laws of War
+"Tac-Ops" - Arma 3 Tac-Ops Mission Pack
+"Tanks" - Arma 3 Tanks
+"Contact" - Arma 3 Contact 
+"ArtOfWar" - Arma 3 Art of War
+"GlobalMobilization" - Arma 3 Creator DLC: GlobalMobilization - Cold War Germany
+"SOG" - Arma 3 Creator DLC: S.O.G. Prairie Fire
+"IronCurtain" - Arma 3 Creator DLC: CSLA Iron Curtain
+"WesternSahara" - Arma 3 Creator DLC: Western Sahara
+"Spearhead" - Arma 3 Creator DLC: Spearhead 1944
+"ReactionForces" - Arma 3 Creator DLC: Reaction Forces
+"ExpeditionaryForces" - Arma 3 Creator DLC: Expeditionary Forces
+```
+
+**Примеры**: 
+```sqf
+["Apex"] call RT_Utils_fnc_hasDLC; // Есть ли у игрока DLC Apex
+
+["Helicopters", "Jets"] call RT_Utils_fnc_hasDLC; // Есть ли у игрока DLC Helicopters ИЛИ Jets
+```
+
+###  RT_Utils_fnc_hasACE
+**Описание**:  Проверяет есть ли у Игрока мод ACE. (выполняется локально на машине пользователя)
+
+**Локальность**: local arguments
+
+**Environment**: Unsheduled
+
+**Параметры**: 
+<Отсутствуют>
+
+**Примеры**: 
+```sqf
+[] call RT_Utils_fnc_hasACE; // Есть ли у игрока ACE
+```
+
+###  RT_Utils_fnc_dontHasACE
+**Описание**:  Проверяет отсутствует ли у Игрока мод ACE. (выполняется локально на машине пользователя) **(ФУНКЦИЯ ОБРАТНАЯ RT_Utils_fnc_hasACE)**
+
+**Локальность**: local arguments
+
+**Environment**: Unsheduled
+
+**Параметры**: 
+<Отсутствуют>
+
+**Примеры**: 
+```sqf
+[] call RT_Utils_fnc_dontHasACE; // Отсутствует ли у игрока ACE
+```
+
+### ==== Utils ====
+###  RT_Utils_fnc_skipTime
+**Описание**:  Проматывает время, ускоряя скорость течения игрового времени.
+
+**Локальность**: local arguments
+
+**Environment**: Sheduled* (на сервере)
+
+**Параметры**: 
+1. _hours -  какое количество часов промотать
+
+**Примеры**: 
+```sqf
+[6] call RT_Utils_fnc_skipTime; // время ускорится, прмотается 6 часов, затем вернётся к привычной скорости
+```
+
+###  RT_Utils_fnc_timer
+**Описание**:  Отсчитывает некоторое время и показывает подсказку об оставшемся времени на экране (hintSilent).
+
+**Локальность**: local arguments
+
+**Environment**: Unsheduled
+
+**Параметры**: 
+1. _time - время для отсчёта. (в секундах)
+2. _text - текст для подсказки. (%1 заменится на время в формате MM:SS )
+
+**Примеры**: 
+```sqf
+[120, "You need to defend this position! \n Time Left: \n %1"] remoteExec ["RT_Utils_fnc_timer", 0, true]
+```
+
+###  RT_Utils_fnc_stopTimer
+**Описание**:  Останавливает таймер, запущенный функцией **RT_Utils_fnc_timer**.
+
+**Локальность**: local arguments
+
+**Environment**: Unsheduled
+
+**Параметры**: 
+<Отсутствуют>
+
+**Примеры**: 
+```sqf
+[] remoteExec ["RT_Utils_fnc_stopTimer", 0, true]
+```
+
+###  RT_Utils_getAllPlayersWithoutCurators
+**Описание**:  Возвращает список юнитов Игроков, исключая юниты, принадлежащие Зевсам.
+
+**Локальность**: local arguments
+
+**Environment**: Unsheduled
+
+**Параметры**: 
+<Отсутствуют>
+
+**Примеры**: 
+```sqf
+call RT_Utils_fnc_getAllPlayersWithoutCurators; // если на сервере player1, player2, zeus1 то возвращается [player1, player2]
+```
+
+###  RT_Utils_getAllCuratorUnits
+**Описание**:  Возвращает список юнитов, принадлежащих Зевсам.
+
+**Локальность**: local arguments
+
+**Environment**: Unsheduled
+
+**Параметры**: 
+<Отсутствуют>
+
+**Примеры**: 
+```sqf
+call RT_Utils_getAllCuratorUnits; // если на сервере player1, player2, zeus1 то возвращается [zeus1]
+```
+
+
+
+
+
