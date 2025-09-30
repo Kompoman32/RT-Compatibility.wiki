@@ -1,73 +1,181 @@
 
 # Функции
 ## Примечание 
-Unsheduled* и Sheduled* - означает, что функция сама вызовет в нужном Environment.
+**Unsheduled*** и **Sheduled*** - означает, что функция сама вызовет в нужном Environment.
 т.е. если стоит Sheduled*, а функцию вызвали через call, то функция сама вызовет себя через spawn, а если вызвали через spawn, то никаких дополнительных spawn не вызовется и возвращённый Script Handle будет указывать на этот вызов.
 
-## rt_group_dance
-###  RT_Dance_fnc_dance
-**Описание**: Заставляет персонажа выполнить определённый танец. Просто обёртка для switchMove.
-```sqf
-sleep 0.1;
-[_player, _danceAnim] remoteExec ["switchMove", 0, true];
-  ```
 
-**Локальность**: local args, global effect
+> [!CAUTION]
+> Пожалуйста, не забывайте запускать на сервере ```[] call RT_Spectator_fnc_initServer;```, чтобы при выходе из режима наблюдателя  пропадала подсказка на экране.
+> Также чтобы её убрать можно вызвать ```[] remoteExec ["RT_Spectator_fnc_removeSpectator", 0, false];```
+
+
+## rt_group_animations
+###  RT_Animations_fnc_act
+**Описание**: Заставляет Юнит выполнить анимацию Действия.
+
+**Локальность**: Loc A, Glob E
 
 **Environment**: Sheduled*
 
 **Параметры**: 
- 1. _player - игрок
- 2. _danceAnim -  Наименование танца (анимации)
+ 1. _unit - Юнит
+ 2. _anim -  Наименование танца (анимации) (см. в rt_group_animations в CfgVehicles >> CAManBase >> ACE_SelfActions >> RT_Animations >> Actions (все вложенные))
 
 **Примеры**: 
 
 ```sqf
-[player, "kka3_russiandance"] call RT_Dance_fnc_dance
+[_unit, "rt_exercisePushup"] spawn RT_Animations_fnc_act;
 ```
  
-###  RT_Dance_fnc_stopDance
-**Описание**: Заставляет персонажа остановить танец. Просто обёртка для switchMove.
-```sqf
-[_player, ""] remoteExec ["switchMove", 0, true];
-  ```
+###  RT_Animations_fnc_stopActing
+**Описание**: Заставляет Юнит остановить анимацию Действия.
 
-**Локальность**: local args, global effect
+**Локальность**: Loc A, Glob E
+
+**Environment**: Sheduled*
+
+**Параметры**: 
+ 1. _unit - Юнит
+
+**Примеры**: 
+
+```sqf
+[_unit] spawn RT_Animations_fnc_stopActing;
+```
+ 
+ ### RT_Animations_fnc_isActing
+**Описание**: Проверяет делает ли юнит какую-то анимацию Действия (проверят по списку Действий).
+
+**Локальность**: Loc A
 
 **Environment**: Unsheduled
 
 **Параметры**: 
- 1. _player - игрок
+ 1. _unit - Юнит
+ 2. _anim - Проверить конкретную анимацию (default: nil) (см. в rt_group_animations в CfgVehicles >> CAManBase >> ACE_SelfActions >> RT_Animations >> Actions (все вложенные))
+
 
 **Примеры**: 
 
 ```sqf
-[player] call RT_Dance_fnc_stopDance
+[_unit] call RT_Animations_fnc_isActing; // true
+[_unit, "rt_exercisePushup"] call RT_Animations_fnc_isActing; // false
+```
+
+
+###  RT_Animations_fnc_dance
+**Описание**: Заставляет Юнит выполнить анимацию Танца.
+
+**Локальность**: Loc A, Glob E
+
+**Environment**: Sheduled*
+
+**Параметры**: 
+ 1. _unit - Юнит
+ 2. _anim -  Наименование танца (анимации) (см. в rt_group_animations в CfgVehicles >> CAManBase >> ACE_SelfActions >> RT_Animations >> Dances (все вложенные))
+
+**Примеры**: 
+
+```sqf
+[_unit, "A3_Dance2"] spawn RT_Animations_fnc_dance;
 ```
  
- ### RT_Dance_fnc_isDancing
-**Описание**: Проверяет играет ли сейчас какая-то анимация танца (проверяет по доступным танцам).
+###  RT_Animations_fnc_stopDancing
+**Описание**: Заставляет Юнит остановить анимацию Танца.
 
-**Локальность**: local args
+**Локальность**: Loc A, Glob E
+
+**Environment**: Sheduled*
+
+**Параметры**: 
+ 1. _unit - Юнит
+
+**Примеры**: 
+
+```sqf
+[_unit] spawn RT_Animations_fnc_stopDancing;
+```
+ 
+ ### RT_Animations_fnc_isDancing
+**Описание**: Проверяет делает ли юнит какую-то анимацию Танца (проверят по списку Танцев).
+
+**Локальность**: Loc A
 
 **Environment**: Unsheduled
 
 **Параметры**: 
- 1. _player - игрок
+ 1. _unit - Юнит
+ 2. _anim - Проверить конкретную анимацию (default: nil) (см. в rt_group_animations в CfgVehicles >> CAManBase >> ACE_SelfActions >> RT_Animations >> Dances (все вложенные))
 
 
 **Примеры**: 
 
 ```sqf
-[player] call RT_Dance_fnc_isDancing; // returns True
+[_unit] call RT_Animations_fnc_isDancing; // true
+[_unit, "A3_Dance2"] call RT_Animations_fnc_isDancing; // false
 ```
+
+
+###  RT_Animations_fnc_emote
+**Описание**: Заставляет Юнит выполнить жест Эмоции.
+
+**Локальность**: Loc A, Glob E
+
+**Environment**: Sheduled*
+
+**Параметры**: 
+ 1. _unit - Юнит
+ 2. _anim -  Наименование танца (анимации) (см. в rt_group_animations в CfgVehicles >> CAManBase >> ACE_SelfActions >> RT_Animations >> Emotes (все вложенные))
+
+**Примеры**: 
+
+```sqf
+[_unit, "A3_Dance2"] spawn RT_Animations_fnc_emote;
+```
+ 
+###  RT_Animations_fnc_stopEmoting
+**Описание**: Заставляет Юнит остановить жест Эмоции.
+
+**Локальность**: Loc A, Glob E
+
+**Environment**: Sheduled*
+
+**Параметры**: 
+ 1. _unit - Юнит
+
+**Примеры**: 
+
+```sqf
+[_unit] spawn RT_Animations_fnc_stopEmoting;
+```
+ 
+ ### RT_Animations_fnc_isEmoting
+**Описание**: Проверяет делает ли юнит какой-то жест Эмоции (проверят по списку Эмоциий).
+
+**Локальность**: Loc A
+
+**Environment**: Unsheduled
+
+**Параметры**: 
+ 1. _unit - Юнит
+ 2. _anim - Проверить конкретную эмоцию (default: nil) (см. в rt_group_animations в CfgVehicles >> CAManBase >> ACE_SelfActions >> RT_Animations >> Emotes (все вложенные))
+
+
+**Примеры**: 
+
+```sqf
+[_unit] call RT_Animations_fnc_isEmoting; // true
+[_unit, "tsp_animate_loser_loop"] call RT_Animations_fnc_isEmoting; // false
+```
+
 
 
 ## rt_group_dialog
 ###  RT_DialogSystem_fnc_OpenDialog
 **Описание**: Открывает диалоговую систему, заданную специальным типо данных.
 
-**Локальность**: local args
+**Локальность**: Loc A
 
 **Environment**: Sheduled
 
@@ -253,9 +361,9 @@ _arguments = [
 ###  RT_Items_fnc_createItemStah
 **Описание**: Создаёт в точке и в выбранном направлении (или если передать объект, то в его позиции и направлении) groundweaponholder с описанными предметами.
 
-**Локальность**: global args, global effect
+**Локальность**: Glob A, Glob E
 
-**Environment**: Sheduled* (на сервере)
+**Environment**: Sheduled* (ONLY SERVER)
 
 **Параметры**: 
  1. _posOrObj - Позиция и направление ( [x, y, z, _direction] ) или Объект, позицию и направление которого надо использовать
@@ -264,9 +372,9 @@ _arguments = [
 **Типы данных**: 
 
 ```sqf
-ItemDesc - массив [_name, _count, _isBackpack]:
-	1. _name - тип предмета (Class) (напр. "30Rnd_65x39_caseless_mag")
-	2. _count - количество предметов этого типа
+ItemDesc - массив [_itemName, _itemCount, _isBackpack]:
+	1. _itemName - тип предмета (Class) (напр. "30Rnd_65x39_caseless_mag")
+	2. _itemCount - количество предметов этого типа
 	3. _isBackpack - используется если надо добавить Рюкзаки (default: false)
 ```
 
@@ -285,7 +393,7 @@ ItemDesc - массив [_name, _count, _isBackpack]:
 ###  RT_Items_fnc_createResupply
 **Описание**: Создаёт в ящике указанное количество боеприпасов для всех орудий (если есть) **каждого** игрока.
 
-**Локальность**: global args, global effect
+**Локальность**: Glob A, Glob E
 
 **Environment**: Sheduled* (на сервере)
 
@@ -315,7 +423,7 @@ ItemDesc - массив [_name, _count, _isBackpack]:
 ###  RT_Music_fnc_setupMusic
 **Описание**:  Включает плейлист с музыкой с определённым типо музыки (активная, спокойная).
 
-**Локальность**: global effect
+**Локальность**: Glob E
 
 **Environment**: Unsheduled
 
@@ -330,11 +438,31 @@ ItemDesc - массив [_name, _count, _isBackpack]:
 [] call RT_Music_fnc_setupMusic; // Музыка остановится.
 ```
 
+## rt_group_pause
+###  RT_Pause_fnc_stopstart
+**Описание**:  Останавливает/запускает симуляцию для игроков. (Для сценариев можно установить юнитов зевса
+ ```missionNamespace setVariable [RT_PAUSE_VAR_IGNORE_UNITS, [zeus]];```, чтобы не прокидывать второй аргумент)
+
+**Локальность**: Glob A, Glob E
+
+**Environment**: Unsheduled
+
+**Параметры**: 
+ 1. _stop - остановить или продолжить симуляцию
+ 2. _ignoreUnits - Юниты для игнорирования остановки. (default: missionNamespace getVariable [RT_PAUSE_VAR_IGNORE_UNITS, []])
+
+**Примеры**: 
+```sqf
+[true] call RT_Pause_fnc_stopstart; // игра приостановится
+[true, [z1]] call RT_Pause_fnc_stopstart; // игра приостановится, но не для z1
+[false] call RT_Pause_fnc_stopstart; // игра продолжается
+```
+
 ## rt_group_spectator
-###  RT_Spectator_fnc_initServer
+### RT_Spectator_fnc_initServer
 **Описание**:  Настраивает хэндлеры для режима Наблюдателя на Сервере.
 
-**Локальность**: global effect
+**Локальность**: Glob E
 
 **Environment**: Sheduled* (на сервере)
 
@@ -346,11 +474,46 @@ ItemDesc - массив [_name, _count, _isBackpack]:
 [] call RT_Spectator_fnc_initServer;
 ```
 
+### RT_Spectator_fnc_removeSpectator
+**Описание**:  Убирает подсказку о Режиме Наблюдателя (если такая необходимость есть (если залагало и она осталась на экране после пробуждения)).
+
+**Локальность**: Loc E
+
+**Environment**: Unsheduled
+
+**Параметры**: 
+ 1. _onlyMessage - убрать только сообщение (не выводить из режима наблюдаетля) (default: false)
+
+**Примеры**: 
+```sqf
+[true] call RT_Spectator_fnc_removeSpectator; // Если нужно убрать только сообщение
+[] call RT_Spectator_fnc_removeSpectator; // Если нужно убрать сообщение и вывести из режима Наблюдателя
+```
+
+### RT_Spectator_fnc_spectatorGetQuote
+**Описание**:  Получает случайную цитату (которые показываются в Unconsious состоянии) в соответсвии с текущими настройками (см Настройки Spectator Quotes):
+
+* RT_SETTINGS_SPECTATOR_enable_quotes - Включить цитаты (функция на неё никак не реагирует)
+* RT_SETTINGS_SPECTATOR_enable_add_fun_quotes - Добавлять FUN цитаты в выборку (если включено, то будут выдаваться и FUN цитаты)
+* RT_SETTINGS_SPECTATOR_enable_only_fun_quotes - Добавлять ТОЛЬКО FUN цитаты в выборку (если включено, то будут выдаваться ТОЛЬКО FUN цитаты)
+
+**Локальность**: Loc E
+
+**Environment**: Unsheduled
+
+**Параметры**: 
+ <Отсутствуют>
+
+**Примеры**: 
+```sqf
+[] call RT_Spectator_fnc_spectatorGetQuote; // ["War. War never changes", "Fallout"]
+```
+
 ## rt_group_support
 ###  RT_Support_fnc_expressArtillery
 **Описание**:  Через некоторое время создаёт удар артиллерии на месте предмета. **После этого удаляет этот предмет**. (используется для броска красного дыма)
 
-**Локальность**: local arguments, global effect
+**Локальность**: Loc A, Glob E
 
 **Environment**: Sheduled*
 
@@ -384,7 +547,7 @@ ArtParams:
 ###  RT_Support_fnc_fireSupportVirtualSquare
 **Описание**:  Как стрельба BIS_fnc_fireSupportVirtual, но позволяет задать прямоугольные зоны обстрела и safe-зоны.
 
-**Локальность**: global arguments, global effect
+**Локальность**: Glob A, Glob E
 
 **Environment**: Sheduled
 
@@ -415,6 +578,24 @@ BombAreaParams:
 
 
 ## rt_group_units
+
+###  RT_Units_fnc_addCarry
+**Описание**:  Добавлят возможность таскать юнита с помощью ACE Carry/Drag.
+
+**Локальность**: Glob A, Glob E
+
+**Environment**: Unsheduled
+
+**Параметры**: 
+ 1. _unit - юнит.
+
+**Возвращает**: Созданный ACE action
+
+**Примеры**: 
+```sqf
+_unit_ call RT_Units_fnc_addCarry; // ACE action
+```
+
 ###  RT_Units_fnc_enemyWaves
 **Описание**:  Отправляет группы врагов с постоянной охотой на случайного игрока.
 (для остановки использовать Script Handle который лежит в missionNamespace в переменной RT_UNITS_VAR_ENEMY_WAVES_HANDLER).
@@ -424,7 +605,7 @@ BombAreaParams:
 terminate (missionNamespace getVariable [RT_UNITS_VAR_ENEMY_WAVES_HANDLER])
 ```
 
-**Локальность**: global arguments, global effect
+**Локальность**: Glob A, Glob E
 
 **Environment**: Sheduled* (на сервере)
 
@@ -475,7 +656,7 @@ default:
 ###  RT_Utils_fnc_hasDLC
 **Описание**:  Проверяет есть ли у Игрока **какой-нибудь** DLC из списка. (выполнгяется локально на машине пользователя)
 
-**Локальность**: local arguments
+**Локальность**: Loc A
 
 **Environment**: Unsheduled
 
@@ -514,7 +695,7 @@ default:
 ###  RT_Utils_fnc_hasACE
 **Описание**:  Проверяет есть ли у Игрока мод ACE. (выполняется локально на машине пользователя)
 
-**Локальность**: local arguments
+**Локальность**: Loc A
 
 **Environment**: Unsheduled
 
@@ -529,7 +710,7 @@ default:
 ###  RT_Utils_fnc_dontHasACE
 **Описание**:  Проверяет отсутствует ли у Игрока мод ACE. (выполняется локально на машине пользователя) **(ФУНКЦИЯ ОБРАТНАЯ RT_Utils_fnc_hasACE)**
 
-**Локальность**: local arguments
+**Локальность**: Loc A
 
 **Environment**: Unsheduled
 
@@ -541,11 +722,56 @@ default:
 [] call RT_Utils_fnc_dontHasACE; // Отсутствует ли у игрока ACE
 ```
 
+###  RT_Utils_fnc_isAdmin
+**Описание**:  Проверяет админ ли текущая машина
+
+**Локальность**: <Отсутствуют>
+
+**Environment**: Unsheduled
+
+**Параметры**: 
+<Отсутствуют>
+
+**Примеры**: 
+```sqf
+[] call RT_Utils_fnc_isAdmin; // Админ ли текущая машина
+```
+
+###  RT_Utils_fnc_isZeus
+**Описание**:  Проверяет является ли текущий игрок Зевсом
+
+**Локальность**: <Отсутствуют>
+
+**Environment**: Unsheduled
+
+**Параметры**: 
+<Отсутствуют>
+
+**Примеры**: 
+```sqf
+[] call RT_Utils_fnc_isAdminOrZeus; // Текущий игрок имеет Зевс
+```
+
+###  RT_Utils_fnc_isAdminOrZeus
+**Описание**:  Проверяет админ ли текущая машина или является ли текущий игрок Зевсом
+
+**Локальность**: <Отсутствуют>
+
+**Environment**: Unsheduled
+
+**Параметры**: 
+<Отсутствуют>
+
+**Примеры**: 
+```sqf
+[] call RT_Utils_fnc_isAdminOrZeus; // Админ ли текущая машина или текущий игрок имеет Зевс
+```
+
 ### ==== Utils ====
 ###  RT_Utils_fnc_skipTime
 **Описание**:  Проматывает время, ускоряя скорость течения игрового времени.
 
-**Локальность**: local arguments
+**Локальность**: Loc A
 
 **Environment**: Sheduled* (на сервере)
 
@@ -560,7 +786,7 @@ default:
 ###  RT_Utils_fnc_timer
 **Описание**:  Отсчитывает некоторое время и показывает подсказку об оставшемся времени на экране (hintSilent).
 
-**Локальность**: local arguments
+**Локальность**: Loc A
 
 **Environment**: Unsheduled
 
@@ -576,7 +802,7 @@ default:
 ###  RT_Utils_fnc_stopTimer
 **Описание**:  Останавливает таймер, запущенный функцией **RT_Utils_fnc_timer**.
 
-**Локальность**: local arguments
+**Локальность**: Loc A
 
 **Environment**: Unsheduled
 
@@ -591,7 +817,7 @@ default:
 ###  RT_Utils_getAllPlayersWithoutCurators
 **Описание**:  Возвращает список юнитов Игроков, исключая юниты, принадлежащие Зевсам.
 
-**Локальность**: local arguments
+**Локальность**: Loc A
 
 **Environment**: Unsheduled
 
@@ -606,7 +832,7 @@ call RT_Utils_fnc_getAllPlayersWithoutCurators; // если на сервере 
 ###  RT_Utils_getAllCuratorUnits
 **Описание**:  Возвращает список юнитов, принадлежащих Зевсам.
 
-**Локальность**: local arguments
+**Локальность**: Loc A
 
 **Environment**: Unsheduled
 
