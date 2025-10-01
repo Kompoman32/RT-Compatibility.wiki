@@ -915,11 +915,13 @@ call RT_Utils_getAllCuratorUnits; // если на сервере player1, playe
 **Параметры**: 
 1. _vehicle - транспорт
 2. _altitudeTolerance - погрешность в высоте (в метрах) (default: 0.1) 
-3. _velocityTolerance - погрешность в скоросте (в км/ч) (default: 0.01) 
+3. _velocityTolerance - погрешность в скоросте (в км/ч) (default: 0.1) 
 
 **Возвращает**: Boolean
 
 **Примеры**: 
 ```sqf
-[_car, 0.1, 0.01] call RT_Vehicles_fnc_isSafelyParked; // true
+[_car, 0.1, 0.1] call RT_Vehicles_fnc_isSafelyParked; // true
 ```
+
+
