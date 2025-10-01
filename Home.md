@@ -22,6 +22,8 @@
  1. _unit - Юнит
  2. _anim -  Наименование танца (анимации) (см. в rt_group_animations в CfgVehicles >> CAManBase >> ACE_SelfActions >> RT_Animations >> Actions (все вложенные))
 
+**Возвращает**: <ничего>
+
 **Примеры**: 
 
 ```sqf
@@ -38,6 +40,8 @@
 **Параметры**: 
  1. _unit - Юнит
 
+**Возвращает**: <ничего>
+
 **Примеры**: 
 
 ```sqf
@@ -50,6 +54,8 @@
 **Локальность**: Loc A
 
 **Environment**: Unsheduled
+
+**Возвращает**: Boolean
 
 **Параметры**: 
  1. _unit - Юнит
@@ -75,6 +81,8 @@
  1. _unit - Юнит
  2. _anim -  Наименование танца (анимации) (см. в rt_group_animations в CfgVehicles >> CAManBase >> ACE_SelfActions >> RT_Animations >> Dances (все вложенные))
 
+**Возвращает**: <ничего>
+
 **Примеры**: 
 
 ```sqf
@@ -90,6 +98,8 @@
 
 **Параметры**: 
  1. _unit - Юнит
+
+**Возвращает**: <ничего>
 
 **Примеры**: 
 
@@ -107,6 +117,8 @@
 **Параметры**: 
  1. _unit - Юнит
  2. _anim - Проверить конкретную анимацию (default: nil) (см. в rt_group_animations в CfgVehicles >> CAManBase >> ACE_SelfActions >> RT_Animations >> Dances (все вложенные))
+
+**Возвращает**: Boolean
 
 
 **Примеры**: 
@@ -128,6 +140,8 @@
  1. _unit - Юнит
  2. _anim -  Наименование танца (анимации) (см. в rt_group_animations в CfgVehicles >> CAManBase >> ACE_SelfActions >> RT_Animations >> Emotes (все вложенные))
 
+**Возвращает**: <ничего>
+
 **Примеры**: 
 
 ```sqf
@@ -143,6 +157,8 @@
 
 **Параметры**: 
  1. _unit - Юнит
+
+**Возвращает**: <ничего>
 
 **Примеры**: 
 
@@ -161,6 +177,7 @@
  1. _unit - Юнит
  2. _anim - Проверить конкретную эмоцию (default: nil) (см. в rt_group_animations в CfgVehicles >> CAManBase >> ACE_SelfActions >> RT_Animations >> Emotes (все вложенные))
 
+**Возвращает**: Boolean
 
 **Примеры**: 
 
@@ -182,6 +199,8 @@
 **Параметры**: 
  1. _target - Персонаж с которым открывается диалог (напр. Торговец)
  2. _dialogOptions - Массив со всеми возможными строчками диалога, имещуюие тип DialogItem (см. Типы данных)
+
+**Возвращает**: <ничего>
 
 **Типы данных**: 
 
@@ -231,8 +250,6 @@ DialogItemOption (HashMap):
 ```
 
 **Примеры**: 
-
-
 
 ```sqf
 _arguments = [
@@ -369,6 +386,8 @@ _arguments = [
  1. _posOrObj - Позиция и направление ( [x, y, z, _direction] ) или Объект, позицию и направление которого надо использовать
  2. _items - Список предметов типа ItemDesc  (см. Типы данных).
 
+**Возвращает**: <ничего>
+
 **Типы данных**: 
 
 ```sqf
@@ -404,6 +423,8 @@ ItemDesc - массив [_itemName, _itemCount, _isBackpack]:
  4. _numSec - Количество боеприпасов оружия в Launcher слоте. (default: 2)
  5. _numUndBar - Количество боеприпасов подствольника Основного оружия. (default: 2)
 
+**Возвращает**: <ничего>
+
 **Примеры**: 
 
 ```sqf
@@ -431,6 +452,8 @@ ItemDesc - массив [_itemName, _itemCount, _isBackpack]:
  1. _musicKind - тип музыки ("pause", "calm", "action"). (default: "pause")
  2. _fadeTime - сколько секунд дать для затухания музыки. (default: 5)
 
+**Возвращает**: <ничего>
+
 **Примеры**: 
 ```sqf
 ["action", 6] call RT_Music_fnc_setupMusic; // Музыка переключиться через 6 секунд затухания + 6 секунд нарастания.
@@ -450,6 +473,8 @@ ItemDesc - массив [_itemName, _itemCount, _isBackpack]:
 **Параметры**: 
  1. _stop - остановить или продолжить симуляцию
  2. _ignoreUnits - Юниты для игнорирования остановки. (default: missionNamespace getVariable [RT_PAUSE_VAR_IGNORE_UNITS, []])
+
+**Возвращает**: <ничего>
 
 **Примеры**: 
 ```sqf
@@ -484,6 +509,8 @@ ItemDesc - массив [_itemName, _itemCount, _isBackpack]:
 **Параметры**: 
  1. _onlyMessage - убрать только сообщение (не выводить из режима наблюдаетля) (default: false)
 
+**Возвращает**: <ничего>
+
 **Примеры**: 
 ```sqf
 [true] call RT_Spectator_fnc_removeSpectator; // Если нужно убрать только сообщение
@@ -496,6 +523,8 @@ ItemDesc - массив [_itemName, _itemCount, _isBackpack]:
 * RT_SETTINGS_SPECTATOR_enable_quotes - Включить цитаты (функция на неё никак не реагирует)
 * RT_SETTINGS_SPECTATOR_enable_add_fun_quotes - Добавлять FUN цитаты в выборку (если включено, то будут выдаваться и FUN цитаты)
 * RT_SETTINGS_SPECTATOR_enable_only_fun_quotes - Добавлять ТОЛЬКО FUN цитаты в выборку (если включено, то будут выдаваться ТОЛЬКО FUN цитаты)
+  
+Цитата будет переведена в соответствии с текущей локализацией.
 
 **Локальность**: Loc E
 
@@ -503,6 +532,8 @@ ItemDesc - массив [_itemName, _itemCount, _isBackpack]:
 
 **Параметры**: 
  <Отсутствуют>
+
+**Возвращает**: [string, string] // [_quote, _author]
 
 **Примеры**: 
 ```sqf
@@ -520,6 +551,8 @@ ItemDesc - массив [_itemName, _itemCount, _isBackpack]:
 **Параметры**: 
 1. _projectile -  предмет для отслеживания позиции.
 2. _params - параметры задержки удара артилерии и параметры самого удара. (ArtParams, см. Типы данных)
+
+**Возвращает**: <ничего>
 
 **Типы данных**: 
 ```sqf
@@ -555,6 +588,8 @@ ArtParams:
 1. _virtualSupportParams -  настройки из BIS_fnc_fireSupportVirtual (см его параметры).
 2. _bombArea - Зона обстрела BombAreaParams. (см. Типы данных)
 3. _safeArea - Зона куда не будет вестись обстрел BombAreaParams. (см. Типы данных)
+
+**Возвращает**: <ничего>
 
 **Типы данных**: 
 ```sqf
@@ -642,6 +677,8 @@ default:
 }
 ```
 
+**Возвращает**: <ничего>
+
 **Примеры**: 
 ```sqf
 [] call RT_Units_fnc_enemyWaves;
@@ -685,6 +722,8 @@ default:
 "ExpeditionaryForces" - Arma 3 Creator DLC: Expeditionary Forces
 ```
 
+**Возвращает**: Boolean
+
 **Примеры**: 
 ```sqf
 ["Apex"] call RT_Utils_fnc_hasDLC; // Есть ли у игрока DLC Apex
@@ -702,6 +741,8 @@ default:
 **Параметры**: 
 <Отсутствуют>
 
+**Возвращает**: Boolean
+
 **Примеры**: 
 ```sqf
 [] call RT_Utils_fnc_hasACE; // Есть ли у игрока ACE
@@ -716,6 +757,8 @@ default:
 
 **Параметры**: 
 <Отсутствуют>
+
+**Возвращает**: Boolean
 
 **Примеры**: 
 ```sqf
@@ -732,6 +775,8 @@ default:
 **Параметры**: 
 <Отсутствуют>
 
+**Возвращает**: Boolean
+
 **Примеры**: 
 ```sqf
 [] call RT_Utils_fnc_isAdmin; // Админ ли текущая машина
@@ -747,6 +792,8 @@ default:
 **Параметры**: 
 <Отсутствуют>
 
+**Возвращает**: Boolean
+
 **Примеры**: 
 ```sqf
 [] call RT_Utils_fnc_isAdminOrZeus; // Текущий игрок имеет Зевс
@@ -761,6 +808,8 @@ default:
 
 **Параметры**: 
 <Отсутствуют>
+
+**Возвращает**: Boolean
 
 **Примеры**: 
 ```sqf
@@ -778,6 +827,8 @@ default:
 **Параметры**: 
 1. _hours -  какое количество часов промотать
 
+**Возвращает**: <ничего>
+
 **Примеры**: 
 ```sqf
 [6] call RT_Utils_fnc_skipTime; // время ускорится, прмотается 6 часов, затем вернётся к привычной скорости
@@ -794,6 +845,8 @@ default:
 1. _time - время для отсчёта. (в секундах)
 2. _text - текст для подсказки. (%1 заменится на время в формате MM:SS )
 
+**Возвращает**: <ничего>
+
 **Примеры**: 
 ```sqf
 [120, "You need to defend this position! \n Time Left: \n %1"] remoteExec ["RT_Utils_fnc_timer", 0, true]
@@ -808,6 +861,8 @@ default:
 
 **Параметры**: 
 <Отсутствуют>
+
+**Возвращает**: <ничего>
 
 **Примеры**: 
 ```sqf
@@ -824,6 +879,8 @@ default:
 **Параметры**: 
 <Отсутствуют>
 
+**Возвращает**: Array юнитов игроков (исключая юниты Зевсов)
+
 **Примеры**: 
 ```sqf
 call RT_Utils_fnc_getAllPlayersWithoutCurators; // если на сервере player1, player2, zeus1 то возвращается [player1, player2]
@@ -839,12 +896,30 @@ call RT_Utils_fnc_getAllPlayersWithoutCurators; // если на сервере 
 **Параметры**: 
 <Отсутствуют>
 
+**Возвращает**: Array юнитов Зевсов
+
 **Примеры**: 
 ```sqf
 call RT_Utils_getAllCuratorUnits; // если на сервере player1, player2, zeus1 то возвращается [zeus1]
 ```
 
+## rt_group_vehicles
+###  RT_Vehicles_fnc_isSafelyParked
+**Описание**:  Определяет, правильно ли припаркован транспорт (например вертолет, приземлившийся на здание, лодка (выброшенная на берег или нет) и подводная лодка (под водой или нет)). Также работает и на юнитов. Возвращает false, если _vehicle == null, disabled или уничтожен.
 
 
+**Локальность**: Glob A
 
+**Environment**: Unsheduled
 
+**Параметры**: 
+1. _vehicle - транспорт
+2. _altitudeTolerance - погрешность в высоте (в метрах) (default: 0.1) 
+3. _velocityTolerance - погрешность в скоросте (в км/ч) (default: 0.01) 
+
+**Возвращает**: Boolean
+
+**Примеры**: 
+```sqf
+[_car, 0.1, 0.01] call RT_Vehicles_fnc_isSafelyParked; // true
+```
