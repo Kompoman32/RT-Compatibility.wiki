@@ -1,4 +1,25 @@
 
+## Важные Переменные
+Тут будут указаные разные переменные которые можно трогать в сценарии, вообще остальные переменные можно найти в <addon_name> >> functions >> preInit.sqf (иногда в postInit.sqf).
+
+### FUN
+```RT_FUN_VAR_ARSENAL_MUSIC_POOL = []``` - Pool для музыки для Арсенала (из CfgSounds).
+```RT_FUN_VAR_ARSENAL_DISABLE_MUSIC = false``` - Выключена ли музыка кнопкой (Локально).
+
+### SPECTATOR
+
+```RT_SPECTATOR_VAR_CHECKUNITS_DELAY = 5``` - Задежра обновления видимых юнитов в режиме Наблюдателя.
+```RT_SPECTATOR_HINT_QUOTES_ADDED = []``` - Добавить цитаты в общий пулл, которые будут отображаться в Unconsious формата [<текст>, <автор>].
+```RT_SPECTATOR_HINT_QUOTES_WHITELIST = []``` - Только эти цитаты будут отображаться в Unconsious формата [<текст>, <автор>].
+
+### SPOTSYS
+```RT_SPOTSYS_AllSpottedTargets = []``` - Все текущие заспоченные юниты.
+```RT_SPOTSYS_NonSpottableTargets = []``` - Юниты, которые не должны быть заспочены.
+
+### SUPPORT
+```RT_SUPPORT_VAR_EXPRESS_ARTILLERY_PARAMS = [...]``` - [см preInit.sqf](https://github.com/Kompoman32/RT-Compatibility/blob/master/rt_group_support/functions/preInit.sqf)
+
+
 # Функции
 ## Примечание 
 **Unsheduled*** и **Sheduled*** - означает, что функция сама вызовет в нужном Environment.
@@ -8,7 +29,6 @@
 > [!CAUTION]
 > Пожалуйста, не забывайте запускать на сервере ```[] call RT_Spectator_fnc_initServer;```, чтобы при выходе из режима наблюдателя  пропадала подсказка на экране.
 > Также чтобы её убрать можно вызвать ```[] remoteExec ["RT_Spectator_fnc_removeSpectator", 0, false];```
-
 
 ## rt_group_animations
 ###  RT_Animations_fnc_act
@@ -538,6 +558,72 @@ ItemDesc - массив [_itemName, _itemCount, _isBackpack]:
 **Примеры**: 
 ```sqf
 [] call RT_Spectator_fnc_spectatorGetQuote; // ["War. War never changes", "Fallout"]
+```
+
+## rt_group_spotsys
+### RT_SpotSystem_fnc_canSee
+**Описание**:  Видит ли _unitFrom цель _unitTo. Учитывается RT_Spectator_fnc_canSeeBySide.
+
+ Учитывается что _unitFrom управляет дроном (DRIVER или GUNNER), учитывается что _unitTo - Граната, учитывается угол между направление взгляда _unitFrom и целью (макс угол 58), учитывается что центр _unitTo назодится на экране _unitFrom (если _unitFrom == player).
+
+**Локальность**: Glob A
+
+**Environment**: Unsheduled
+
+**Параметры**: 
+ 1. _unitFrom - Юнит который смотрит
+ 2. _unitTo - Юнит - цель проверки видимости
+
+**Примеры**: 
+```sqf
+[_unitFrom, _unitTo] call RT_Spectator_fnc_initServer;
+```
+
+### RT_SpotSystem_fnc_canSeeBySide
+**Описание**:  Проверка стороны _unit (side _unit). 
+
+ Учитываеются настройки. sideUnknown - всегда true.
+
+**Локальность**: Glob A
+
+**Environment**: Unsheduled
+
+**Параметры**: 
+ 1. _unit - Юнит для проверки
+
+**Примеры**: 
+```sqf
+[_unit] call RT_Spectator_fnc_canSeeBySide;
+```
+
+### RT_SpotSystem_fnc_enable
+**Описание**:  Включить систему систему споттинга (лучше пользуйтесь настройками).
+
+**Локальность**: Loc A
+
+**Environment**: Unsheduled
+
+**Параметры**: 
+ 1. _enable - Включить/Выключить
+
+**Примеры**: 
+```sqf
+[true] call RT_SpotSystem_fnc_enable;
+```
+
+### RT_SpotSystem_fnc_enableWallhack
+**Описание**:  Включить систему систему споттинга Anduril EagleEye (wallhack) (лучше пользуйтесь настройками).
+
+**Локальность**: Loc A
+
+**Environment**: Unsheduled
+
+**Параметры**: 
+ 1. _enable - Включить/Выключить
+
+**Примеры**: 
+```sqf
+[true] call RT_SpotSystem_fnc_enableWallhack;
 ```
 
 ## rt_group_support
